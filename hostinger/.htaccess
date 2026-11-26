@@ -1,0 +1,11 @@
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# The form on index.html posts to /api/preorder
+RewriteRule ^api/preorder/?$ api/preorder.php [L]
+
+# Never serve config, helpers, SQL or example files directly
+<FilesMatch "^(config\.php|config\.example\.php|db\.php|.*\.sql)$">
+  Require all denied
+</FilesMatch>
