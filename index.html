@@ -243,6 +243,11 @@
     .gallery-head{grid-template-columns:1fr}
   }
   @media(max-width:600px){
+    /* phones: the animation fills the first screen down to the 95% line, the hero copy starts just below */
+    .stage{display:flex;flex-direction:column;height:calc(95vh - var(--chrome,120px));height:calc(95svh - var(--chrome,120px));min-height:340px}
+    .stage>.wrap{flex:1;display:flex;flex-direction:column}
+    .wordmark{margin:auto 0}
+    .hero-copy{order:-1;border-bottom:1px solid var(--rule-light)}
     .hero .meta{grid-template-columns:1fr 1fr}
     .hero .meta span:nth-child(2){display:none}
     .hero-grid{grid-template-columns:1fr}
@@ -593,6 +598,11 @@
     if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
   }), {threshold:.1});
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // phones: size the hero animation to the screen below the offer bar and header
+  const setChrome = () => document.documentElement.style.setProperty("--chrome",
+    (document.querySelector(".bar").offsetHeight + document.querySelector("header").offsetHeight) + "px");
+  setChrome(); addEventListener("resize", setChrome);
 
   // hero intro: each tea image zooms out, drifts, then fades to sage.
   // After 10 seconds on sage the next image plays, looping through the list.
